@@ -1,5 +1,17 @@
+# Environment
 .venv/
 .env
+.env.example
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Personal / assistant config (not part of the submission)
+claude.md
+CLAUDE.md
+.claude/
+
+# Provided task material: not ours to share (brief: "do not share the data")
+dataset/
+Candidate Task Brief*.pdf
+TASK_README.md
