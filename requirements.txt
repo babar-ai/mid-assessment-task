@@ -1,0 +1,58 @@
+# torch is installed separately (CPU build) - see README.md
+
+# --- Core data / notebooks ---
+numpy
+pandas
+pyarrow
+openpyxl
+scikit-learn
+matplotlib
+seaborn
+jupyter
+ipykernel
+tqdm
+rich
+python-dotenv
+pydantic
+
+# --- Dataset cleaning ---
+rapidfuzz
+ftfy
+langdetect
+unidecode
+
+# --- LLM providers ---
+openai
+anthropic
+tiktoken
+
+# --- RAG ---
+langchain
+langchain-community
+langchain-openai
+langchain-anthropic
+langchain-text-splitters
+langchain-chroma
+langchain-huggingface
+chromadb
+faiss-cpu
+sentence-transformers
+rank-bm25
+pypdf
+pymupdf
+python-docx
+beautifulsoup4
+
+# --- Chatbot / API / UI ---
+streamlit
+gradio
+fastapi
+uvicorn[standard]
+
+# --- Fine-tuning ---
+transformers
+datasets
+accelerate
+peft
+trl
+evaluate
