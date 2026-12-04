@@ -1,0 +1,494 @@
+id,action,reason
+tr-00002,fixed,label disagrees with message: quantity 5->4
+tr-00012,fixed,label disagrees with message: date 2027-09-27->2027-09-28
+tr-00015,masked,"personal data in message: email, name"
+tr-00019,removed,"non-English answer, no 'Answer:' line"
+tr-00026,removed,truncated or invalid JSON
+tr-00029,removed,truncated or invalid JSON
+tr-00053,removed,wrong final answer 14.60 (correct 19.60)
+tr-00058,fixed,label disagrees with message: date 2027-09-03->2027-03-09
+tr-00059,fixed,label disagrees with request: tool get_weather->get_order_status
+tr-00063,removed,wrong final answer 6710 (correct 6720.00)
+tr-00064,fixed,non-English label 'adresse_aendern'
+tr-00069,removed,"non-English answer, no 'Answer:' line"
+tr-00071,removed,truncated or invalid JSON
+tr-00086,removed,exact duplicate of tr-00005
+tr-00099,fixed,"label disagrees with request: from 'AED'->'PHP', to 'PHP'->'AED'"
+tr-00104,removed,wrong final answer 1561 (correct 1559.00)
+tr-00111,masked,"personal data in message: email, phone"
+tr-00116,removed,wrong final answer 50 (correct 40.00)
+tr-00120,removed,truncated or invalid JSON
+tr-00126,removed,"incomplete working, no 'Answer:' line"
+tr-00133,fixed,label disagrees with request: tool get_order_status->get_weather
+tr-00150,removed,near-duplicate of tr-00016
+tr-00153,removed,"suspected mislabel: message says refund_request, label technical_issue"
+tr-00156,removed,truncated or invalid JSON
+tr-00159,removed,truncated or invalid JSON
+tr-00163,fixed,"non-English JSON keys ['date_livraison', 'produit', 'quantite', 'ville']"
+tr-00164,removed,exact duplicate of tr-00140
+tr-00172,removed,"incomplete working, no 'Answer:' line"
+tr-00174,removed,"incomplete working, no 'Answer:' line"
+tr-00177,removed,wrong final answer 27.96 (correct 22.96)
+tr-00181,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-00184,removed,empty response
+tr-00189,removed,"non-English answer, no 'Answer:' line"
+tr-00199,removed,near-duplicate of tr-00073
+tr-00201,removed,overlaps test item te-0027
+tr-00208,masked,"personal data in message: email, phone"
+tr-00212,masked,personal data in message: phone
+tr-00214,removed,truncated or invalid JSON
+tr-00215,removed,truncated or invalid JSON
+tr-00221,removed,truncated or invalid JSON
+tr-00227,masked,"personal data in message: email, phone"
+tr-00234,removed,overlaps test item te-0098
+tr-00236,fixed,label disagrees with message: quantity 49->50
+tr-00241,removed,exact duplicate of tr-00143
+tr-00245,masked,personal data in message: phone
+tr-00249,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-00258,removed,overlaps test item te-0088
+tr-00262,removed,exact duplicate of tr-00066
+tr-00264,removed,"incomplete working, no 'Answer:' line"
+tr-00266,removed,overlaps test item te-0099
+tr-00277,removed,"suspected mislabel: message says order_status, label technical_issue"
+tr-00285,removed,"non-English answer, no 'Answer:' line"
+tr-00287,removed,truncated or invalid JSON
+tr-00291,fixed,non-English label 'probleme_technique'
+tr-00293,masked,"personal data in message: email, phone, name"
+tr-00296,fixed,"non-English JSON keys ['date_livraison', 'produit', 'quantite', 'ville']"
+tr-00298,fixed,label disagrees with request: time '03:30'->'15:30'
+tr-00303,masked,"personal data in message: email, phone"
+tr-00314,removed,"suspected mislabel: message says billing_issue, label technical_issue"
+tr-00326,fixed,non-English label 'produktfrage'
+tr-00330,removed,exact duplicate of tr-00238
+tr-00331,removed,near-duplicate of tr-00324
+tr-00345,fixed,non-English label 'cambiar_direccion'
+tr-00346,removed,near-duplicate of tr-00339
+tr-00349,removed,near-duplicate of tr-00013
+tr-00358,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-00359,masked,"personal data in message: email, phone, name"
+tr-00363,removed,wrong final answer 1352 (correct 1347.00)
+tr-00366,masked,personal data in message: phone
+tr-00368,removed,refusal text instead of an answer
+tr-00369,masked,"personal data in message: email, name"
+tr-00373,removed,truncated or invalid JSON
+tr-00380,removed,"suspected mislabel: message says speak_to_agent, label change_address"
+tr-00384,removed,"incomplete working, no 'Answer:' line"
+tr-00385,removed,near-duplicate of tr-00286
+tr-00394,removed,truncated or invalid JSON
+tr-00397,removed,overlaps test item te-0012
+tr-00401,masked,"personal data in message: email, phone"
+tr-00405,removed,exact duplicate of tr-00080
+tr-00429,fixed,label disagrees with request: tool get_weather->get_order_status
+tr-00432,removed,refusal text instead of an answer
+tr-00439,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-00444,removed,exact duplicate of tr-00415
+tr-00446,removed,exact duplicate of tr-00032
+tr-00448,removed,"incomplete working, no 'Answer:' line"
+tr-00452,masked,personal data in message: phone
+tr-00456,removed,truncated or invalid JSON
+tr-00458,removed,exact duplicate of tr-00073
+tr-00462,fixed,label disagrees with request: time '06:45'->'18:45'
+tr-00470,removed,overlaps test item te-0031
+tr-00476,masked,personal data in message: phone
+tr-00486,masked,personal data in message: phone
+tr-00489,fixed,"non-English JSON keys ['cantidad', 'ciudad', 'fecha_entrega', 'producto']"
+tr-00491,masked,personal data in message: phone
+tr-00493,removed,exact duplicate of tr-00377
+tr-00514,removed,truncated or invalid JSON
+tr-00516,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-00531,removed,overlaps test item te-0162
+tr-00533,removed,wrong final answer 15 (correct 20.00)
+tr-00535,removed,exact duplicate of tr-00353
+tr-00540,fixed,label disagrees with message: quantity 37->27
+tr-00543,fixed,label disagrees with request: time '20:30'->'08:30'
+tr-00549,removed,exact duplicate of tr-00411
+tr-00553,removed,truncated or invalid JSON
+tr-00554,removed,truncated or invalid JSON
+tr-00570,removed,"non-English answer, no 'Answer:' line"
+tr-00571,removed,refusal text instead of an answer
+tr-00575,removed,truncated or invalid JSON
+tr-00577,masked,personal data in message: phone
+tr-00594,removed,overlaps test item te-0085
+tr-00595,removed,empty response
+tr-00597,masked,"personal data in message: email, phone, name"
+tr-00600,masked,"personal data in message: email, phone"
+tr-00601,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-00606,removed,empty response
+tr-00611,fixed,label disagrees with request: tool get_weather->get_order_status
+tr-00617,removed,wrong final answer 928 (correct 926.00)
+tr-00618,removed,exact duplicate of tr-00032
+tr-00619,fixed,"label disagrees with request: from 'CAD'->'PHP', to 'PHP'->'CAD'"
+tr-00620,removed,exact duplicate of tr-00256
+tr-00635,removed,overlaps test item te-0111
+tr-00639,removed,overlaps test item te-0167
+tr-00648,removed,truncated or invalid JSON
+tr-00649,fixed,label disagrees with request: tool get_weather->get_order_status
+tr-00651,masked,"personal data in message: email, phone, name"
+tr-00653,masked,"personal data in message: email, phone, name"
+tr-00665,removed,exact duplicate of tr-00546
+tr-00671,removed,exact duplicate of tr-00428
+tr-00672,removed,exact duplicate of tr-00001
+tr-00679,fixed,"non-English JSON keys ['cantidad', 'ciudad', 'fecha_entrega', 'producto']"
+tr-00691,removed,empty response
+tr-00692,masked,"personal data in message: email, name"
+tr-00694,removed,overlaps test item te-0005
+tr-00704,removed,exact duplicate of tr-00198
+tr-00707,removed,overlaps test item te-0080
+tr-00710,removed,near-duplicate of tr-00018
+tr-00714,removed,exact duplicate of tr-00231
+tr-00731,removed,exact duplicate of tr-00130
+tr-00734,fixed,label disagrees with message: quantity 9->10
+tr-00736,removed,refusal text instead of an answer
+tr-00739,removed,refusal text instead of an answer
+tr-00740,removed,exact duplicate of tr-00459
+tr-00745,removed,truncated or invalid JSON
+tr-00747,fixed,label disagrees with message: date 2026-07-12->2026-12-07
+tr-00749,removed,near-duplicate of tr-00106
+tr-00755,removed,exact duplicate of tr-00674
+tr-00760,removed,exact duplicate of tr-00703
+tr-00761,removed,exact duplicate of tr-00712
+tr-00763,fixed,label disagrees with request: tool get_weather->get_order_status
+tr-00768,fixed,label disagrees with message: date 2027-09-14->2027-09-13
+tr-00775,removed,wrong final answer 8 (correct 10.00)
+tr-00778,removed,exact duplicate of tr-00746
+tr-00789,masked,"personal data in message: email, phone, name"
+tr-00796,removed,exact duplicate of tr-00631
+tr-00800,removed,near-duplicate of tr-00009
+tr-00802,removed,refusal text instead of an answer
+tr-00813,removed,exact duplicate of tr-00676
+tr-00816,removed,near-duplicate of tr-00402
+tr-00817,removed,empty response
+tr-00830,removed,truncated or invalid JSON
+tr-00831,removed,wrong final answer 5765 (correct 5760.00)
+tr-00833,fixed,"non-English JSON keys ['cantidad', 'ciudad', 'fecha_entrega', 'producto']"
+tr-00834,fixed,label disagrees with request: tool get_order_status->get_weather
+tr-00837,removed,truncated or invalid JSON
+tr-00845,removed,wrong final answer 2250 (correct 2260.00)
+tr-00848,removed,"suspected mislabel: message says technical_issue, label product_question"
+tr-00851,masked,"personal data in message: email, phone"
+tr-00855,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-00860,removed,exact duplicate of tr-00006
+tr-00863,fixed,non-English label 'bestellung_stornieren'
+tr-00873,removed,exact duplicate of tr-00006
+tr-00875,masked,"personal data in message: email, phone"
+tr-00882,removed,near-duplicate of tr-00431
+tr-00891,removed,truncated or invalid JSON
+tr-00892,removed,exact duplicate of tr-00025
+tr-00898,fixed,"non-English JSON keys ['date_livraison', 'produit', 'quantite', 'ville']"
+tr-00912,removed,exact duplicate of tr-00376
+tr-00913,removed,near-duplicate of tr-00067
+tr-00914,removed,truncated or invalid JSON
+tr-00915,removed,exact duplicate of tr-00498
+tr-00920,removed,near-duplicate of tr-00566
+tr-00921,masked,"personal data in message: email, phone"
+tr-00929,removed,near-duplicate of tr-00187
+tr-00930,removed,empty response
+tr-00933,removed,exact duplicate of tr-00874
+tr-00934,removed,exact duplicate of tr-00918
+tr-00935,masked,"personal data in message: email, name"
+tr-00940,fixed,non-English label 'pregunta_producto'
+tr-00941,removed,exact duplicate of tr-00230
+tr-00945,removed,exact duplicate of tr-00827
+tr-00948,removed,overlaps test item te-0109
+tr-00949,removed,exact duplicate of tr-00033
+tr-00952,removed,exact duplicate of tr-00746
+tr-00953,removed,exact duplicate of tr-00512
+tr-00962,removed,exact duplicate of tr-00794
+tr-00964,removed,near-duplicate of tr-00484
+tr-00967,fixed,"non-English JSON keys ['cantidad', 'ciudad', 'fecha_entrega', 'producto']"
+tr-00970,masked,personal data in message: phone
+tr-00972,removed,exact duplicate of tr-00869
+tr-00974,removed,near-duplicate of tr-00784
+tr-00975,removed,exact duplicate of tr-00140
+tr-00980,removed,truncated or invalid JSON
+tr-00985,removed,exact duplicate of tr-00188
+tr-00986,masked,personal data in message: phone
+tr-00987,fixed,label disagrees with message: date 2026-10-06->2026-06-10
+tr-00991,removed,overlaps test item te-0021
+tr-01000,fixed,label disagrees with message: date 2027-08-17->2027-08-16
+tr-01006,masked,"personal data in message: email, phone, name"
+tr-01007,removed,truncated or invalid JSON
+tr-01012,removed,truncated or invalid JSON
+tr-01013,removed,exact duplicate of tr-00157
+tr-01015,removed,refusal text instead of an answer
+tr-01019,removed,"incomplete working, no 'Answer:' line"
+tr-01021,removed,"incomplete working, no 'Answer:' line"
+tr-01022,removed,refusal text instead of an answer
+tr-01023,masked,"personal data in message: email, phone"
+tr-01024,removed,"incomplete working, no 'Answer:' line"
+tr-01034,masked,"personal data in message: email, name"
+tr-01035,removed,empty response
+tr-01053,removed,exact duplicate of tr-00631
+tr-01055,removed,exact duplicate of tr-00092
+tr-01057,removed,exact duplicate of tr-00161
+tr-01061,removed,near-duplicate of tr-00269
+tr-01071,removed,exact duplicate of tr-00188
+tr-01073,removed,exact duplicate of tr-00045
+tr-01074,removed,exact duplicate of tr-00398
+tr-01076,fixed,non-English label 'cambiar_direccion'
+tr-01078,removed,refusal text instead of an answer
+tr-01080,masked,"personal data in message: email, phone, name"
+tr-01084,removed,empty response
+tr-01087,removed,exact duplicate of tr-00977
+tr-01088,removed,exact duplicate of tr-00335
+tr-01089,masked,personal data in message: phone
+tr-01093,removed,exact duplicate of tr-00083
+tr-01101,removed,overlaps test item te-0196
+tr-01103,removed,overlaps test item te-0063
+tr-01111,removed,exact duplicate of tr-01063
+tr-01112,removed,truncated or invalid JSON
+tr-01117,removed,exact duplicate of tr-00066
+tr-01124,removed,"incomplete working, no 'Answer:' line"
+tr-01127,removed,exact duplicate of tr-00655
+tr-01132,removed,near-duplicate of tr-00326
+tr-01136,fixed,label disagrees with request: time '01:00'->'13:00'
+tr-01138,removed,near-duplicate of tr-00102
+tr-01139,removed,"non-English answer, no 'Answer:' line"
+tr-01143,masked,personal data in message: phone
+tr-01144,removed,near-duplicate of tr-00479
+tr-01146,removed,truncated or invalid JSON
+tr-01148,removed,exact duplicate of tr-00782
+tr-01151,removed,exact duplicate of tr-00175
+tr-01155,removed,"suspected mislabel: message says change_address, label billing_issue"
+tr-01160,removed,near-duplicate of tr-00522
+tr-01161,removed,near-duplicate of tr-00388
+tr-01165,removed,exact duplicate of tr-00244
+tr-01168,removed,exact duplicate of tr-00080
+tr-01177,removed,exact duplicate of tr-00043
+tr-01180,removed,near-duplicate of tr-00131
+tr-01182,removed,near-duplicate of tr-00521
+tr-01183,removed,"non-English answer, no 'Answer:' line"
+tr-01187,removed,exact duplicate of tr-00719
+tr-01190,removed,overlaps test item te-0162
+tr-01191,removed,exact duplicate of tr-00020
+tr-01194,removed,wrong final answer 1513 (correct 1515.00)
+tr-01196,fixed,"non-English JSON keys ['cantidad', 'ciudad', 'fecha_entrega', 'producto']"
+tr-01209,removed,near-duplicate of tr-00598
+tr-01219,removed,exact duplicate of tr-00256
+tr-01227,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-01239,removed,near-duplicate of tr-00466
+tr-01240,removed,exact duplicate of tr-00956
+tr-01245,removed,empty response
+tr-01247,removed,truncated or invalid JSON
+tr-01255,removed,exact duplicate of tr-00398
+tr-01256,removed,refusal text instead of an answer
+tr-01260,masked,"personal data in message: email, phone"
+tr-01263,removed,exact duplicate of tr-00968
+tr-01274,fixed,label disagrees with message: quantity 18->17
+tr-01275,removed,truncated or invalid JSON
+tr-01278,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-01279,masked,"personal data in message: email, name"
+tr-01280,removed,"suspected mislabel: message says order_status, label billing_issue"
+tr-01282,removed,overlaps test item te-0169; non-English label 'annuler_commande'
+tr-01283,removed,near-duplicate of tr-01192
+tr-01285,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-01286,masked,"personal data in message: email, name"
+tr-01292,removed,overlaps test item te-0104
+tr-01293,removed,near-duplicate of tr-00242
+tr-01294,removed,refusal text instead of an answer
+tr-01299,removed,exact duplicate of tr-00718
+tr-01303,masked,"personal data in message: email, name"
+tr-01311,removed,truncated or invalid JSON
+tr-01314,removed,exact duplicate of tr-00100
+tr-01324,removed,"non-English answer, no 'Answer:' line"
+tr-01325,removed,exact duplicate of tr-01003
+tr-01330,removed,exact duplicate of tr-00501
+tr-01335,removed,exact duplicate of tr-00518
+tr-01337,removed,exact duplicate of tr-00415
+tr-01339,masked,"personal data in message: email, name"
+tr-01342,removed,near-duplicate of tr-00475
+tr-01344,removed,near-duplicate of tr-00180
+tr-01352,removed,near-duplicate of tr-01097
+tr-01357,removed,exact duplicate of tr-00748
+tr-01358,masked,"personal data in message: email, name"
+tr-01376,removed,truncated or invalid JSON
+tr-01383,removed,exact duplicate of tr-00239
+tr-01389,removed,truncated or invalid JSON
+tr-01392,removed,exact duplicate of tr-01063
+tr-01395,removed,"incomplete working, no 'Answer:' line"
+tr-01397,masked,"personal data in message: email, name"
+tr-01398,removed,near-duplicate of tr-01328
+tr-01400,masked,"personal data in message: email, name"
+tr-01403,masked,"personal data in message: email, phone"
+tr-01408,removed,wrong final answer 1527 (correct 1525.00)
+tr-01409,masked,"personal data in message: email, name"
+tr-01415,fixed,non-English label 'produktfrage'
+tr-01419,removed,exact duplicate of tr-01003
+tr-01421,removed,refusal text instead of an answer
+tr-01426,removed,wrong final answer 33.34 (correct 35.84)
+tr-01430,removed,exact duplicate of tr-00367
+tr-01442,fixed,label disagrees with message: date 2026-12-27->2026-12-28
+tr-01443,fixed,non-English label 'probleme_facturation'
+tr-01454,removed,"non-English answer, no 'Answer:' line"
+tr-01455,removed,exact duplicate of tr-00299
+tr-01465,fixed,"label disagrees with request: from 'CAD'->'GBP', to 'GBP'->'CAD'"
+tr-01466,fixed,label disagrees with request: time '00:00'->'12:00'
+tr-01470,removed,overlaps test item te-0132
+tr-01473,removed,"suspected mislabel: message says refund_request, label cancel_order"
+tr-01475,removed,exact duplicate of tr-01406
+tr-01476,removed,truncated or invalid JSON
+tr-01481,removed,near-duplicate of tr-00587
+tr-01484,removed,near-duplicate of tr-00548
+tr-01488,removed,exact duplicate of tr-01439
+tr-01490,removed,exact duplicate of tr-00168
+tr-01496,masked,personal data in message: phone
+tr-01498,masked,personal data in message: phone
+tr-01504,removed,"suspected mislabel: message says billing_issue, label change_address"
+tr-01506,fixed,label disagrees with message: quantity 45->44
+tr-01509,removed,exact duplicate of tr-01411
+tr-01514,fixed,"non-English JSON keys ['lieferdatum', 'menge', 'produkt', 'stadt']"
+tr-01518,fixed,"non-English JSON keys ['cantidad', 'ciudad', 'fecha_entrega', 'producto']"
+tr-01522,removed,truncated or invalid JSON
+tr-01529,removed,truncated or invalid JSON
+tr-01531,masked,"personal data in message: email, name"
+tr-01536,removed,wrong final answer 98 (correct 96.00)
+tr-01537,removed,exact duplicate of tr-01429
+tr-01539,removed,exact duplicate of tr-01393
+tr-01540,removed,exact duplicate of tr-00138
+tr-01542,fixed,"label disagrees with request: from 'PHP'->'AED', to 'AED'->'PHP'"
+tr-01544,removed,exact duplicate of tr-00615
+tr-01552,removed,near-duplicate of tr-00155
+tr-01555,fixed,non-English label 'probleme_facturation'
+tr-01557,removed,"non-English answer, no 'Answer:' line"
+tr-01558,removed,exact duplicate of tr-01244
+tr-01560,masked,"personal data in message: email, phone, name"
+tr-01561,fixed,"label disagrees with request: from 'PKR'->'EUR', to 'EUR'->'PKR'"
+tr-01569,removed,exact duplicate of tr-00203
+tr-01571,removed,exact duplicate of tr-00983
+tr-01574,removed,exact duplicate of tr-00674
+tr-01578,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-01579,fixed,label disagrees with message: quantity 35->25
+tr-01582,fixed,label disagrees with message: quantity 16->6
+tr-01584,removed,exact duplicate of tr-01573
+tr-01586,removed,refusal text instead of an answer
+tr-01590,removed,exact duplicate of tr-01366
+tr-01591,removed,"incomplete working, no 'Answer:' line"
+tr-01594,removed,empty response
+tr-01596,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-01598,removed,"non-English answer, no 'Answer:' line"
+tr-01603,removed,exact duplicate of tr-01567
+tr-01604,removed,overlaps test item te-0130
+tr-01607,removed,exact duplicate of tr-01232
+tr-01609,removed,exact duplicate of tr-01169
+tr-01611,removed,near-duplicate of tr-00305
+tr-01612,removed,empty response
+tr-01614,masked,"personal data in message: email, phone"
+tr-01621,removed,exact duplicate of tr-00308
+tr-01623,removed,exact duplicate of tr-00143
+tr-01624,removed,near-duplicate of tr-01443
+tr-01625,removed,"non-English answer, no 'Answer:' line"
+tr-01636,removed,exact duplicate of tr-01626
+tr-01638,removed,exact duplicate of tr-01301
+tr-01641,removed,exact duplicate of tr-01291
+tr-01647,removed,"non-English answer, no 'Answer:' line"
+tr-01657,removed,overlaps test item te-0072
+tr-01658,removed,near-duplicate of tr-00235
+tr-01659,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-01660,masked,"personal data in message: email, name"
+tr-01661,fixed,"label disagrees with request: from 'CAD'->'PKR', to 'PKR'->'CAD'"
+tr-01664,removed,wrong final answer 145 (correct 150.00)
+tr-01669,removed,exact duplicate of tr-00903
+tr-01671,removed,exact duplicate of tr-00956
+tr-01673,removed,exact duplicate of tr-01307
+tr-01681,removed,exact duplicate of tr-00756
+tr-01683,removed,exact duplicate of tr-01301
+tr-01687,removed,refusal text instead of an answer
+tr-01690,removed,truncated or invalid JSON
+tr-01691,fixed,label disagrees with message: date 2026-03-07->2026-07-03
+tr-01695,fixed,non-English label 'adresse_aendern'
+tr-01697,fixed,label disagrees with message: quantity 14->4
+tr-01698,removed,near-duplicate of tr-01235
+tr-01701,removed,exact duplicate of tr-00660
+tr-01702,fixed,label disagrees with message: date 2027-07-27->2027-07-26
+tr-01708,fixed,label disagrees with request: tool get_order_status->get_weather
+tr-01710,removed,wrong final answer 476.50 (correct 481.50)
+tr-01720,masked,"personal data in message: email, phone, name"
+tr-01721,removed,wrong final answer 68.25 (correct 63.25)
+tr-01722,removed,near-duplicate of tr-00338
+tr-01724,removed,near-duplicate of tr-00347
+tr-01725,removed,near-duplicate of tr-00474
+tr-01728,removed,exact duplicate of tr-01192
+tr-01738,removed,exact duplicate of tr-01493
+tr-01739,removed,wrong final answer 621 (correct 623.00)
+tr-01741,removed,empty response
+tr-01743,fixed,non-English label 'estado_del_pedido'
+tr-01746,removed,empty response
+tr-01750,removed,exact duplicate of tr-00381
+tr-01754,removed,exact duplicate of tr-00130
+tr-01774,removed,exact duplicate of tr-01626
+tr-01777,masked,"personal data in message: email, phone"
+tr-01780,removed,exact duplicate of tr-00861
+tr-01784,masked,personal data in message: phone
+tr-01789,removed,"suspected mislabel: message says billing_issue, label cancel_order"
+tr-01791,removed,exact duplicate of tr-00353
+tr-01793,fixed,non-English label 'probleme_facturation'
+tr-01794,masked,"personal data in message: email, name"
+tr-01797,fixed,label disagrees with request: tool get_weather->get_order_status
+tr-01801,removed,exact duplicate of tr-01486
+tr-01802,removed,exact duplicate of tr-00335
+tr-01805,removed,near-duplicate of tr-00347
+tr-01807,removed,exact duplicate of tr-00640
+tr-01809,removed,"non-English answer, no 'Answer:' line"
+tr-01810,removed,exact duplicate of tr-01134
+tr-01811,removed,near-duplicate of tr-00232
+tr-01815,removed,exact duplicate of tr-01031
+tr-01820,fixed,non-English label 'estado_del_pedido'
+tr-01823,removed,truncated or invalid JSON
+tr-01827,removed,near-duplicate of tr-01230
+tr-01828,removed,exact duplicate of tr-00995
+tr-01838,removed,exact duplicate of tr-00420
+tr-01842,removed,exact duplicate of tr-00640
+tr-01843,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-01844,removed,near-duplicate of tr-00403
+tr-01849,removed,overlaps test item te-0067
+tr-01851,removed,near-duplicate of tr-00563
+tr-01853,fixed,non-English label 'estado_del_pedido'
+tr-01856,removed,truncated or invalid JSON
+tr-01858,removed,exact duplicate of tr-00239
+tr-01861,removed,overlaps test item te-0086
+tr-01862,removed,exact duplicate of tr-00544
+tr-01864,removed,empty response
+tr-01867,removed,"non-English answer, no 'Answer:' line"
+tr-01869,removed,exact duplicate of tr-00464
+tr-01872,fixed,label disagrees with message: date 2026-09-20->2026-09-19
+tr-01876,masked,"personal data in message: email, phone, name"
+tr-01877,removed,truncated or invalid JSON
+tr-01880,removed,near-duplicate of tr-01202
+tr-01882,removed,overlaps test item te-0019
+tr-01884,removed,near-duplicate of tr-01118
+tr-01887,removed,exact duplicate of tr-01226
+tr-01889,removed,exact duplicate of tr-00869
+tr-01890,masked,"personal data in message: email, phone"
+tr-01892,removed,near-duplicate of tr-01727
+tr-01895,removed,exact duplicate of tr-00938
+tr-01896,removed,refusal text instead of an answer
+tr-01897,removed,exact duplicate of tr-01315
+tr-01898,masked,"personal data in message: email, name"
+tr-01899,removed,exact duplicate of tr-00338
+tr-01905,removed,wrong final answer 902 (correct 892.00)
+tr-01907,removed,exact duplicate of tr-00968
+tr-01908,removed,near-duplicate of tr-01049
+tr-01909,removed,exact duplicate of tr-00977
+tr-01914,removed,exact duplicate of tr-01241
+tr-01916,removed,exact duplicate of tr-01444
+tr-01917,removed,empty response
+tr-01924,removed,"non-English answer, no 'Answer:' line"
+tr-01925,removed,"incomplete working, no 'Answer:' line; leading/trailing whitespace in response"
+tr-01931,removed,exact duplicate of tr-01726
+tr-01932,removed,exact duplicate of tr-00603
+tr-01933,removed,near-duplicate of tr-01727
+tr-01935,removed,exact duplicate of tr-01688
+tr-01939,removed,near-duplicate of tr-00322
+tr-01940,masked,personal data in message: phone
+tr-01948,removed,exact duplicate of tr-00203
+tr-01949,removed,exact duplicate of tr-01244
+tr-01950,removed,exact duplicate of tr-01205
+tr-01956,masked,personal data in message: phone
+tr-01959,fixed,non-English label 'cancelar_pedido'
+tr-01963,removed,exact duplicate of tr-00420
+tr-01965,removed,near-duplicate of tr-00744
+tr-01968,removed,near-duplicate of tr-00562
+tr-01974,removed,near-duplicate of tr-00022
+tr-01976,fixed,label disagrees with message: quantity 61->51
+tr-01985,removed,exact duplicate of tr-01462
+tr-01994,removed,exact duplicate of tr-00001

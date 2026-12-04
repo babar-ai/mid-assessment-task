@@ -15,3 +15,6 @@ CLAUDE.md
 dataset/
 Candidate Task Brief*.pdf
 TASK_README.md
+
+# Cleaned copies of the provided data (not shared publicly)
+outputs/data/
