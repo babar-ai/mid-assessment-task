@@ -21,3 +21,4 @@ outputs/data/
 
 # Model weights (too large for git; produced by notebook 02)
 outputs/results/lora_adapter/
+outputs/clean_data/
