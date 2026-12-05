@@ -1,5 +1,20 @@
 # Fine-tuning Qwen2.5-1.5B for a customer-support assistant: dataset cleaning, LoRA training and evaluation
 
+## Accuracy at a glance
+Exact-match accuracy on all 200 test items: the answer must be correct and in the required format.
+
+| Task | Fine-tuned | Base model |
+|---|---|---|
+| extraction | **100%** (50/50) | 0% |
+| intent | **100%** (50/50) | 82% |
+| math | **94%** (47/50) | 20% |
+| tool_call | **100%** (50/50) | 86% |
+| **Overall** | **98.5%** (197/200), 95% CI 96–100% | **47%** (94/200) |
+
+- With lenient scoring, which forgives the format, the fine-tuned model stays at 98.5% and the base model rises to 76%.
+- All 3 fine-tuned errors are math answers with one wrong multiplication, e.g. 12 × 191 = 2,304 instead of 2,292.
+- Full breakdown: [Results](#results-base-vs-fine-tuned-200-test-items) and [Q5](#5-did-fine-tuning-help).
+
 ## Task summary
 `raw_train.jsonl` has 2,000 uncleaned training rows for a customer-support assistant. Each row is one of four tasks:
 
