@@ -17,10 +17,35 @@ The work had four parts:
 - **C.** Compare the base and fine-tuned models on the 200 items in `test.jsonl`.
 - **D.** Plan how to do the same on GLM-5.3-Flash, a 321B mixture-of-experts model.
 
-**Status:** Part A done · Part B notebook ready, Colab run *pending* · Part C scoring notebook ready, results *pending* · Part D done.
+**Status:** all four parts are done.
+
+## Key findings in plain words
+1. **The raw data was 18% broken.** 360 of the 2,000 rows were removed; 73 more had a wrong label we could recompute and fix, and 60 had personal data that we masked. Problems ranged from obvious (empty answers, refusals, half-written JSON) to hidden (a wrong date, a swapped tool, a wrong sum).
+2. **Fine-tuning works very well here:** 47% → **98.5%** correct on the 200 test items. The fine-tuned model got 197 of 200 right.
+3. **Most of the base model's failures were about format, not knowledge.** It wrapped JSON in code blocks, wrote long explanations instead of `Answer: <number>`, and wrote "headsets" where the data expects "headset". Fine-tuning taught the house style.
+4. **Fine-tuning also fixed real content errors.** Even when we forgive the format (lenient scoring), the base model is at 76% against 98.5% for the fine-tuned one. Examples: it confused "charged twice" (billing) with refund, and wrote "SAUDI RYALS" instead of the code `SAR`.
+5. **The model learned fast.** The best checkpoint was at step 80, before the end of epoch 1. Epochs 2 and 3 added nothing.
+6. **The 3 remaining mistakes are all arithmetic slips**, e.g. 12 × 191 = 2,304 instead of 2,292. A 1.5B model sometimes miscalculates one multiplication; the format and the method were right.
+7. **Caveat:** the test set uses the same templates as the training data, so 98.5% shows the model learned *these* tasks. It does not prove it will handle messy real customer messages equally well.
 
 ## Results (base vs fine-tuned, 200 test items)
-*Pending: filled in from `notebooks/03_evaluate.ipynb` once the Colab run finishes.*
+| Task | n | Base (strict) | Fine-tuned (strict) | Base (lenient) | Fine-tuned (lenient) | McNemar p |
+|---|---|---|---|---|---|---|
+| extraction | 50 | 0% [0.00, 0.00] | **100%** [1.00, 1.00] | 42% | 100% | 1.8e-15 |
+| intent | 50 | 82% [0.70, 0.92] | **100%** [1.00, 1.00] | 82% | 100% | 0.0039 |
+| math | 50 | 20% [0.10, 0.32] | **94%** [0.86, 1.00] | 84% | 94% | 1.5e-11 |
+| tool_call | 50 | 86% [0.76, 0.94] | **100%** [1.00, 1.00] | 94% | 100% | 0.016 |
+| **ALL** | 200 | **47%** [0.40, 0.54] | **98.5%** [0.96, 1.00] | 76% | 98.5% | 2.0e-31 |
+
+How to read the table:
+- **Strict** means the answer must be in the exact format the instruction asked for.
+- **Lenient** first pulls the answer out of extra text or a code block, then checks it.
+- The brackets are 95% confidence intervals.
+- The McNemar p-value tests whether the improvement could be chance. Every task has p < 0.05.
+
+There are no items the base model got right and the fine-tuned model got wrong. The fine-tuned model alone was right on 103 items. Source files: `outputs/tables/results.csv` and `predictions.jsonl`.
+
+![Training and validation loss](outputs/figures/loss.png)
 
 ## How to run
 Use Python 3.12. `dataset/` must contain `raw_train.jsonl` and `test.jsonl`; it is not in the repo because the task data must not be shared.
@@ -46,10 +71,11 @@ notebooks/01_clean.ipynb           Part A: cleaning, chat template, train/val sp
 notebooks/02_finetune_colab.ipynb  Parts B+C: base generation, LoRA training, fine-tuned generation (GPU)
 notebooks/03_evaluate.ipynb        Part C: scoring, confidence intervals, hand check, error list
 removed_rows.csv                   every removed / fixed / masked row: id,action,reason
-predictions.jsonl                  raw outputs of both models on the 200 test items (pending)
+predictions.jsonl                  raw outputs of both models on the 200 test items (unedited)
 scale_up_plan.pdf (+ .md source)   Part D, 2 pages
 outputs/tables/                    cleaning_steps.csv, results tables, hand_check.csv, finetuned_errors.csv
-outputs/figures/                   loss.png (pending)
+outputs/figures/                   loss.png
+outputs/results/                   train_config.json, loss_log.csv (from Colab)
 ```
 
 ## Assumptions
@@ -138,10 +164,26 @@ The split is 90/10, stratified by task, with seed 42.
 - Batch 16 without gradient accumulation.
 - Try Qwen2.5-3B, or a full fine-tune of the 1.5B model, and compare each with this LoRA run on the same test set.
 
-*Pending from the Colab run: GPU type, peak memory and training time (`train_config.json`).*
+**Measured on the run** (`outputs/results/train_config.json`):
+
+| | |
+|---|---|
+| GPU | Tesla T4, 16 GB |
+| Peak GPU memory | 12.0 GB |
+| Training time | 10.0 min |
+| Steps | 279 (3 epochs × 93), 14 warmup steps |
+| Trainable parameters | 18.5M of 1.56B (1.2%) |
+| Best checkpoint | step 80, validation loss 0.0042 |
+| Library versions | torch 2.14.1, transformers 5.24.0, peft 0.22.0 |
 
 ## 4. Loss curves
-*Pending: `outputs/figures/loss.png` and the analysis of the training vs validation loss gap.*
+The plot is at the top of this README; the numbers are in `outputs/results/loss_log.csv`.
+
+- **Very fast learning.** Training loss fell from 0.33 to about 0.01 within 40 steps, less than half an epoch. The tasks follow fixed templates, so once the model learns the output format there is little left to learn.
+- **Validation loss was lowest at step 80 (0.0042).** After that it stayed flat between 0.0045 and 0.0057, while training loss kept falling to about 0.001.
+- **Overfitting:** there is a small sign of it. Training loss keeps improving but validation loss doesn't, and rises slightly. The gap is tiny, and because the best checkpoint (step 80) was kept automatically, the final model is not the overfitted one.
+- **What I'd change:** train 1 epoch, or use early stopping. Epochs 2 and 3 cost about 6 of the 10 minutes and added nothing.
+- **Caution:** a validation loss this low partly reflects how similar the validation rows are to the training rows. The real proof is the separate test set (Q5).
 
 ## 5. Did fine-tuning help?
 **Metric: exact match per task**, because every task has exactly one correct answer:
@@ -157,10 +199,59 @@ The split is 90/10, stratified by task, with seed 42.
 - Confidence comes from 95% bootstrap intervals and an exact McNemar test on the paired items.
 - With 50 items per task, each per-task score has a margin of about ±13 points.
 
-*Pending: scores.*
+**Yes, fine-tuning helped: 47% → 98.5% overall (strict), and 76% → 98.5% even with lenient scoring.**
 
-## 6. Ten fine-tuned errors: data, model or training?
-*Pending: `outputs/tables/finetuned_errors.csv`, each error marked as data, model or training.*
+**How confident am I that the difference is real?** Very confident:
+- The 95% intervals don't overlap: base [40%, 54%], fine-tuned [96%, 100%].
+- McNemar's test: p = 2 × 10⁻³¹ overall, and p < 0.05 for every task.
+- The base model was never right where the fine-tuned model was wrong.
+
+**Where the gain came from:**
+| Task | Base model's main problem | After fine-tuning |
+|---|---|---|
+| extraction | 0% strict. All 50 answers wrapped in ```` ```json ````; 29 of 50 had a different product name, 27 of them just the plural ("headsets" instead of "headset") | 100% |
+| math | 20% strict. Long free-text explanations with no `Answer:` line, though the numbers were often right (84% lenient) | 94% |
+| intent | 82%. 9 label confusions, e.g. "charged twice" labelled `refund_request` instead of `billing_issue` | 100% |
+| tool_call | 86%. Code fences (4), and currency names instead of ISO codes (3), e.g. `"SAUDI RYALS"` or `"SRD"` instead of `SAR` | 100% |
+
+**Hand check (30 answers, `outputs/tables/hand_check.csv`):**
+- A stratified sample: 7–8 per task, half base and half fine-tuned, seed 42.
+- I read each one against the reference. The automatic score agreed on **30/30**.
+- One nuance: 4 base extraction answers were "right in meaning" but wrong as exact matches, because of the plural product and the code block. Exact match is strict on purpose, because a downstream system needs the exact format.
+- This check was done with AI assistance; see Q8.
+
+**Limits of this result:**
+- The test items share templates with the training data, so this measures in-distribution performance.
+- 50 items per task is small.
+- Greedy decoding was used, so the scores reflect one deterministic run.
+
+## 6. Fine-tuned errors: data, model or training?
+**The fine-tuned model made only 3 errors in 200 items, so I can't show 10.** All 3 are listed in `outputs/tables/finetuned_errors.csv`:
+
+| id | Question | Model's working | Correct | Cause |
+|---|---|---|---|---|
+| te-0045 | dinner 359 + 10% tip, split 3 | 359 × 1.10 = **404.90** → 134.97 | 394.90 → 131.63 | **model** |
+| te-0047 | 12 headsets × 191, 15% off | 12 × 191 = **2304** → 1958.40 | 2292 → 1948.20 | **model** |
+| te-0080 | dinner 112 + 12% tip, split 2 | 112 × 1.12 = **126.08** → 63.04 | 125.44 → 62.72 | **model** |
+
+**Why "model":**
+- In all 3 cases the format and the method are correct; only one multiplication is wrong, and the error carries through to the answer.
+- A 1.5B model does arithmetic token by token and sometimes slips on 3-digit multiplications.
+
+**It is not a data problem:** step 3.8 removed every training row with a wrong answer, so the model wasn't taught wrong sums.
+
+**Part training choice:** the training data uses very short working (one line per step). That gives the model less room to compute than the base model's long step-by-step style. Even so, the fine-tuned model is more accurate (94% vs the base model's 84% lenient).
+
+**Fix:** let the model call a calculator tool, or check the arithmetic after generation. This is cheaper than a bigger model.
+
+**For a fuller picture of failure types, the base model's 106 errors fall into 4 groups:**
+
+| Group | Example | Cause |
+|---|---|---|
+| Wrong output format | code fences; free-text math | the base model doesn't know the required style; **fixed by training** |
+| Data conventions it can't know | singular product names; ISO currency codes | these are labelling rules, not knowledge; **fixed by training** |
+| Intent confusions | billing vs refund; "phone number" → `change_address` | similar categories; **fixed by training** |
+| Arithmetic slips | the 3 above | **model** capacity; **not fixed** |
 
 ## 7. Scale-up plan for GLM-5.3-Flash (summary of `scale_up_plan.pdf`)
 1. First, measure the current 4-bit production model on the cleaned held-out set: a 321B model may need only a better prompt.
@@ -180,6 +271,8 @@ The split is 90/10, stratified by task, with seed 42.
 - Setting up the environment.
 - The first audit of the raw data.
 - Drafting the three notebooks and the scale-up plan.
+- A first pass over the 30 hand-check answers and the error causes, which I then reviewed.
+- Fixing two Colab errors from the newer `transformers` 5.x: `warmup_ratio` had been removed, and re-running the cell must not attach LoRA twice.
 
 Every cleaning rule, fix and number in this README was checked by me against the notebook output and samples of real rows.
 

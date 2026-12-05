@@ -1,0 +1,149 @@
+id,task,model,reference,output,auto_correct,hand_correct,note
+te-0053,extraction,base,"{""product"":""standing desk"",""quantity"":55,""city"":""Lahore"",""delivery_date"":""2026-07-09""}","```json
+{
+  ""product"": ""standing desks"",
+  ""quantity"": 55,
+  ""city"": ""Lahore"",
+  ""delivery_date"": ""2026-07-09""
+}
+```",False,False,agree (wrong as exact match): wrapped in ```json and product is plural; values otherwise right
+te-0166,extraction,finetuned,"{""product"":""external SSD"",""quantity"":53,""city"":""Doha"",""delivery_date"":""2026-06-03""}","{""product"":""external SSD"",""quantity"":53,""city"":""Doha"",""delivery_date"":""2026-06-03""}",True,True,agree
+te-0131,extraction,base,"{""product"":""webcam"",""quantity"":37,""city"":""Karachi"",""delivery_date"":""2026-10-21""}","```json
+{
+  ""product"": ""webcams"",
+  ""quantity"": 37,
+  ""city"": ""Karachi"",
+  ""delivery_date"": ""2026-10-21""
+}
+```",False,False,agree (wrong as exact match): wrapped in ```json and product is plural; values otherwise right
+te-0188,extraction,finetuned,"{""product"":""USB-C cable"",""quantity"":33,""city"":""Chittagong"",""delivery_date"":""2027-03-07""}","{""product"":""USB-C cable"",""quantity"":33,""city"":""Chittagong"",""delivery_date"":""2027-03-07""}",True,True,agree
+te-0064,extraction,base,"{""product"":""desk lamp"",""quantity"":40,""city"":""Jeddah"",""delivery_date"":""2026-02-18""}","```json
+{
+  ""product"": ""desk lamps"",
+  ""quantity"": 40,
+  ""city"": ""Jeddah"",
+  ""delivery_date"": ""2026-02-18""
+}
+```",False,False,agree (wrong as exact match): wrapped in ```json and product is plural; values otherwise right
+te-0199,extraction,finetuned,"{""product"":""docking station"",""quantity"":15,""city"":""Toronto"",""delivery_date"":""2026-04-19""}","{""product"":""docking station"",""quantity"":15,""city"":""Toronto"",""delivery_date"":""2026-04-19""}",True,True,agree
+te-0110,extraction,base,"{""product"":""docking station"",""quantity"":10,""city"":""Manila"",""delivery_date"":""2026-07-21""}","```json
+{
+  ""product"": ""docking stations"",
+  ""quantity"": 10,
+  ""city"": ""Manila"",
+  ""delivery_date"": ""2026-07-21""
+}
+```",False,False,agree (wrong as exact match): wrapped in ```json and product is plural; values otherwise right
+te-0061,intent,finetuned,change_address,change_address,True,True,agree
+te-0163,intent,base,technical_issue,technical_issue,True,True,agree
+te-0130,intent,finetuned,product_question,product_question,True,True,agree
+te-0177,intent,base,change_address,change_address,True,True,agree
+te-0093,intent,finetuned,refund_request,refund_request,True,True,agree
+te-0195,intent,base,billing_issue,refund_request,False,False,agree: label confusion billing_issue vs refund_request
+te-0121,intent,finetuned,change_address,change_address,True,True,agree
+te-0114,intent,base,order_status,order_status,True,True,agree
+te-0047,math,finetuned,"Subtotal: 12 x 191 = 2292
+Discount: 15% of 2292 = 343.80
+Total: 2292 - 343.80 = 1948.20
+Answer: 1948.20","Subtotal: 12 x 191 = 2304
+Discount: 15% of 2304 = 345.60
+Total: 2304 - 345.60 = 1958.40
+Answer: 1958.40",False,False,agree: arithmetic error 12 x 191 = 2304 (correct 2292)
+te-0156,math,base,"With tip: 112 x 1.12 = 125.44
+Each: 125.44 / 7 = 17.92
+Answer: 17.92","To solve this problem, we need to follow these steps:
+
+1. Calculate the total cost including the tip.
+2. Divide the total cost by the number of people to find out how much each person pays.
+
+Step 1: Calculate the total cost including the tip.
+The original cost is $112, and they add a 12% tip. To calculate the tip amount:
+\[ \text{Tip} = 112 \times \frac{12}{100} = 112 \times 0.12 = 13.44 \]
+
+Now, add the tip to the original cost to get the total cost:
+\[ \text{Total Cost} = 112 + 13.44 = 125.44 \]
+
+Step 2: Divide the total cost by the number of people to find out how much each person pays.
+There are 7 people in the team, so divide the total cost by 7:
+\[ \text{Cost per Person} = \frac{125.44}{7} = 17.92 \]
+
+Therefore, each person pays $17.92. Answer: 17.9",False,False,"agree: long free-text working, no 'Answer:' line"
+te-0104,math,finetuned,"With tip: 117 x 1.20 = 140.40
+Each: 140.40 / 3 = 46.80
+Answer: 46.80","With tip: 117 x 1.20 = 140.40
+Each: 140.40 / 3 = 46.80
+Answer: 46.80",True,True,agree
+te-0186,math,base,"Change: 20
+Percentage: 20 / 80 x 100 = 25%
+Answer: 25","To determine the percentage decrease in the price of the product, we can follow these steps:
+
+1. Identify the initial price and the final price.
+   - Initial price = $80
+   - Final price = $60
+
+2. Calculate the amount of decrease in price.
+   \[
+   \text{Amount of decrease} = \text{Initial price} - \text{Final price} = 80 - 60 = 20
+   \]
+
+3. Determine the percentage decrease by dividing the amount of decrease by the initial price and then multiplying by 100.
+   \[
+   \text{Percentage decrease} = \left( \frac{\text{Amount of decrease}}{\text{Initial price}} \right) \times 100 = \left( \frac{20}{80} \right) \times 100
+   \]
+
+4. Simplify the fraction and perform the multiplication.
+   \[
+   \left( \frac{20}{80} \right) \times 100 = \left( \frac{1}{4} \right) \times 100 = 25
+   \]
+
+Therefore, the percentage decrease",False,False,"agree: long free-text working, no 'Answer:' line"
+te-0070,math,finetuned,"Items: 8 x 119 = 952
+Total: 952 + 8 = 960
+Answer: 960","Items: 8 x 119 = 952
+Total: 952 + 8 = 960
+Answer: 960",True,True,agree
+te-0197,math,base,"Items: 2 x 158 = 316
+Total: 316 + 5 = 321
+Answer: 321","To find the total cost of the order, we need to calculate the cost of the desk lamps and add the delivery fee together.
+
+First, let's calculate the cost of the desk lamps:
+- Each desk lamp costs $158.
+- There are 2 desk lamps in the order.
+
+So, the total cost for the desk lamps is:
+\[ 158 \times 2 = 316 \]
+
+Next, we add the delivery fee to this amount:
+- The delivery fee is $5.
+
+Therefore, the total order cost is:
+\[ 316 + 5 = 321 \]
+
+The final answer is:
+\[
+\boxed{321}
+\]",False,False,"agree: long free-text working, no 'Answer:' line"
+te-0083,math,finetuned,"Per hour: 23 x 60 = 1380
+In 5 hours: 1380 x 5 = 6900
+Answer: 6900","Per hour: 23 x 60 = 1380
+In 5 hours: 1380 x 5 = 6900
+Answer: 6900",True,True,agree
+te-0081,math,base,"Per hour: 14 x 60 = 840
+In 4 hours: 840 x 4 = 3360
+Answer: 3360","To solve this problem, we need to calculate how many requests the bot answers in 4 hours given that it answers 14 requests per minute.
+
+First, let's convert 4 hours into minutes:
+\[ 4 \text{ hours} = 4 \times 60 \text{ minutes} = 240 \text{ minutes} \]
+
+Next, since the bot answers 14 requests per minute, we multiply the number of minutes by the rate of requests per minute:
+\[ 14 \text{ requests/minute} \times 240 \text{ minutes} = 3360 \text{ requests} \]
+
+Therefore, the total number of requests answered by the bot in 4 hours is:
+\[ Answer: 3360 \]",False,False,"agree: long free-text working, no 'Answer:' line"
+te-0056,tool_call,finetuned,"{""tool"":""get_order_status"",""arguments"":{""order_id"":""K36728""}}","{""tool"":""get_order_status"",""arguments"":{""order_id"":""K36728""}}",True,True,agree
+te-0150,tool_call,base,"{""tool"":""get_weather"",""arguments"":{""city"":""Manila"",""date"":""2027-08-13""}}","{""tool"": ""get_weather"", ""arguments"": {""city"": ""Manila"", ""date"": ""2027-08-13""}}",True,True,agree
+te-0118,tool_call,finetuned,"{""tool"":""convert_currency"",""arguments"":{""amount"":700,""from"":""CAD"",""to"":""USD""}}","{""tool"":""convert_currency"",""arguments"":{""amount"":700,""from"":""CAD"",""to"":""USD""}}",True,True,agree
+te-0173,tool_call,base,"{""tool"":""get_order_status"",""arguments"":{""order_id"":""M61077""}}","{""tool"": ""get_order_status"", ""arguments"": {""order_id"": ""M61077""}}",True,True,agree
+te-0068,tool_call,finetuned,"{""tool"":""book_meeting"",""arguments"":{""person"":""Hina Reyes"",""date"":""2026-06-10"",""time"":""15:15""}}","{""tool"":""book_meeting"",""arguments"":{""person"":""Hina Reyes"",""date"":""2026-06-10"",""time"":""15:15""}}",True,True,agree
+te-0185,tool_call,base,"{""tool"":""get_order_status"",""arguments"":{""order_id"":""B48083""}}","{""tool"": ""get_order_status"", ""arguments"": {""order_id"": ""B48083""}}",True,True,agree
+te-0112,tool_call,finetuned,"{""tool"":""convert_currency"",""arguments"":{""amount"":3000,""from"":""PKR"",""to"":""EUR""}}","{""tool"":""convert_currency"",""arguments"":{""amount"":3000,""from"":""PKR"",""to"":""EUR""}}",True,True,agree

@@ -1,0 +1,18 @@
+id,task,message,reference,finetuned,finetuned_lenient,base_strict,cause
+te-0045,math,Problem: A team dinner costs 359. They add a 10% tip and split the bill equally between 3 people. How much does each person pay?,"With tip: 359 x 1.10 = 394.90
+Each: 394.90 / 3 = 131.63
+Answer: 131.63","With tip: 359 x 1.10 = 404.90
+Each: 404.90 / 3 = 134.97
+Answer: 134.97",False,False,model: arithmetic slip in the first multiplication; format and method correct
+te-0047,math,Problem: A customer buys 12 headsets at 191 each and uses a 15% discount code. What do they pay in total?,"Subtotal: 12 x 191 = 2292
+Discount: 15% of 2292 = 343.80
+Total: 2292 - 343.80 = 1948.20
+Answer: 1948.20","Subtotal: 12 x 191 = 2304
+Discount: 15% of 2304 = 345.60
+Total: 2304 - 345.60 = 1958.40
+Answer: 1958.40",False,False,model: arithmetic slip in the first multiplication; format and method correct
+te-0080,math,Problem: A team dinner costs 112. They add a 12% tip and split the bill equally between 2 people. How much does each person pay?,"With tip: 112 x 1.12 = 125.44
+Each: 125.44 / 2 = 62.72
+Answer: 62.72","With tip: 112 x 1.12 = 126.08
+Each: 126.08 / 2 = 63.04
+Answer: 63.04",False,False,model: arithmetic slip in the first multiplication; format and method correct
